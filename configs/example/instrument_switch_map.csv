@@ -1,0 +1,8 @@
+channel,switch_resource,input_channel
+SIM:SOURCE,SIM_MX,r0
+SIM_SMU:ch0,SIM_MX,r1
+SIM_SMU:ch1,SIM_MX,r2
+SIM_SMU:ch2,SIM_MX,r3
+SIM_SMU:ch3,SIM_MX,r4
+SIM_AWG:ch0,SIM_MX,r5
+SIM_AWG:ch1,SIM_MX,r6

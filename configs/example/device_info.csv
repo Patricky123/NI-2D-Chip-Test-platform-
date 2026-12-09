@@ -1,0 +1,3 @@
+device_id,SL,BL,WL,all_WL,source_channel,drain_dcpower_channel,gate_dcpower_channel,off_gate_dcpower_channel1,off_gate_dcpower_channel2,waveform_source,waveform_gate,waveform_drain,off_gate_voltage
+0,0,0,0,"[0, 1]",SIM:SOURCE,SIM_SMU:ch0,SIM_SMU:ch1,SIM_SMU:ch2,SIM_SMU:ch3,SIM:SOURCE,SIM_AWG:ch0,SIM_AWG:ch1,-5
+1,0,0,1,"[0, 1]",SIM:SOURCE,SIM_SMU:ch0,SIM_SMU:ch1,SIM_SMU:ch2,SIM_SMU:ch3,SIM:SOURCE,SIM_AWG:ch0,SIM_AWG:ch1,-5

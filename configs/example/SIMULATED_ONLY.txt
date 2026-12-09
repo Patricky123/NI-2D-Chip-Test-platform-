@@ -1,0 +1,1 @@
+Synthetic wiring for software tests only. Do not connect to instruments.

@@ -1,0 +1,5 @@
+port_type,port_number,switch_resource,output_channel
+SL,0,SIM_MX,c0
+BL,0,SIM_MX,c1
+WL,0,SIM_MX,c2
+WL,1,SIM_MX,c3
