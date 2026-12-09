@@ -15,6 +15,9 @@ dist/
 Thumbs.db
 /configs/hardware/*
 !/configs/hardware/README.md
+!/configs/hardware/device_info.csv
+!/configs/hardware/port_switch_map.csv
+!/configs/hardware/instrument_switch_map.csv
 /data/*
 !/data/README.md
 /outputs/*
