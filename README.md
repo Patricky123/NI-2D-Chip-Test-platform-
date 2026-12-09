@@ -22,7 +22,7 @@ python -m pytest
 
 如果激活被 PowerShell 策略阻止，可直接使用 `.venv\Scripts\python.exe` 替代 `python`。使用 Python 3.10+；NI 实验主机的 Python 和驱动版本需单独确认。真实仪器可选依赖 `python -m pip install -e ".[ni]"`，原程序注明 nifgen 1.4.8；未在本次环境验证 vendor runtime 或依赖组合，不要擅自升级实验机。
 
-## Quick start（均不接真实仪器）
+## Quick start（只用于程序验证，没有接入器件和NI系统）
 
 ```powershell
 # 仅解析和打印物理路径计划；不导入 NI 驱动
@@ -35,7 +35,7 @@ python -m chiptest --config-dir configs/example --simulate --programming --devic
 
 `configs/example/` 是人为构造的两单元模拟配置，不是真实接线或真实测量数据。模拟驱动仅用于验证软件调用流程，不模拟物理器件行为、波形时序或硬件安全。每次运行写入 `metadata.json`（含 simulated 标识）、`config_snapshot/`、`run_summary.csv` 以及兼容旧格式的器件目录。不要将模拟数据用于论文实验结论。
 
-## 真实硬件执行方法
+## 接入器件和NI系统测试的执行方法
 
 先阅读 [实机核对清单](docs/hardware_wiring.md) 和 [已知问题](docs/known_issues.md)。将原有三份 CSV 放到 `configs/hardware/`（Git 忽略），核实接线和电压限值，先执行离线预检。CLI 默认只验证路径；真实执行需要 `--execute-hardware`、`--confirm-reviewed-wiring` 和显式 `--device`；ISPP 另外要求 `--programming`。
 
