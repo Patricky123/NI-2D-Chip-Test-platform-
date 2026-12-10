@@ -16,6 +16,7 @@ voltage_step = 0.2
 vt_tolerance = 0.05
 pulse_width = 2e-7
 max_cycles = 1
+number_of_samples = 128000
 verify_vg_start = -2.0
 verify_vg_stop = 2.0
 verify_points = 101
