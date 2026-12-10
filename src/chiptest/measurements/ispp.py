@@ -2,6 +2,9 @@ from __future__ import annotations
 import os
 import numpy as np
 
+from chiptest.parameters.defaults import ISPP_DEFAULTS, VERIFY_DUAL_POINTS
+from chiptest.parameters.validator import POSITIVE_PULSE_MIN, POSITIVE_PULSE_MAX
+
 
 class ISPPMeasurement:
     """V0.1 compatibility implementation migrated from the original script."""
@@ -10,16 +13,17 @@ class ISPPMeasurement:
         """根据当前阈值与目标阈值的差值调整脉冲电压"""
         vt_diff = current_vt - target_vt
         if vt_diff < 0:  # 当前阈值低于目标，需提高
-            adjustment = abs(vt_diff)
-            self.base_voltage += 0.2
-            self.base_voltage = np.clip(self.base_voltage, 0.5, 12.0)  # 限制电压范围
+            self.base_voltage += self.voltage_step
+            self.base_voltage = np.clip(self.base_voltage, POSITIVE_PULSE_MIN, POSITIVE_PULSE_MAX)  # 限制电压范围
             print(f"调整脉冲正栅电压: {self.base_voltage:.2f}V")
         else:  # 当前阈值高于目标，需降低（固定电压）
-            self.fixed_reduction_voltage += 0.2
+            self.fixed_reduction_voltage += self.voltage_step
             print(f"调整脉冲负栅电压: -{self.fixed_reduction_voltage:.2f}V）")
 
-    def ispp_programming_single_target(self, target_vt, start_vg=-2, stop_vg=2, vd=1, use_dual_sweep=False):
+    def ispp_programming_single_target(self, target_vt, start_vg=-2, stop_vg=2, vd=1, use_dual_sweep=False, *, num_points=None):
         """执行单个目标态的ISPP编程"""
+        if num_points is None:
+            num_points = VERIFY_DUAL_POINTS if use_dual_sweep else ISPP_DEFAULTS.verify_points
         self.init_target_data(target_vt)
         if not self.switch_sessions or not self.dcpower_sessions or not self.waveform_sessions:
             print(f"器件{self.device_id} - 仪器未连接")
@@ -36,12 +40,12 @@ class ISPPMeasurement:
             # 将编程前的测试强制保存到 pre_ispp_test 目录，避免和编程后混淆
             if use_dual_sweep:
                 idvg_data = self.dualsweep_idvg(
-                    start_vg, stop_vg, vd=vd, cycle=current_cycle,
+                    start_vg, stop_vg, num_points=num_points, vd=vd, cycle=current_cycle,
                     filename_suffix="pre_ispp", save_dir=self.pre_ispp_test_dir
                 )
             else:
                 idvg_data = self.sweep_idvg(
-                    start_vg, stop_vg, vd=vd, cycle=current_cycle,
+                    start_vg, stop_vg, num_points=num_points, vd=vd, cycle=current_cycle,
                     save_dir=self.pre_ispp_test_dir
                 )
 
@@ -91,9 +95,9 @@ class ISPPMeasurement:
                     print("测量模式配置失败，终止当前周期")
                     break
                 if use_dual_sweep:
-                    idvg_data = self.dualsweep_idvg(start_vg, stop_vg, vd=vd, cycle=current_cycle)
+                    idvg_data = self.dualsweep_idvg(start_vg, stop_vg, num_points=num_points, vd=vd, cycle=current_cycle)
                 else:
-                    idvg_data = self.sweep_idvg(start_vg, stop_vg, vd=vd, cycle=current_cycle)
+                    idvg_data = self.sweep_idvg(start_vg, stop_vg, num_points=num_points, vd=vd, cycle=current_cycle)
                 if not idvg_data:
                     break
 
@@ -135,7 +139,7 @@ class ISPPMeasurement:
                 'success': False, 'data_dir': self.target_data_dir
             }
 
-    def ispp_programming_multi_targets(self, target_vts, start_vg=-2, stop_vg=2, vd=1, use_dual_sweep=False):
+    def ispp_programming_multi_targets(self, target_vts, start_vg=-2, stop_vg=2, vd=1, use_dual_sweep=False, *, num_points=None):
         """执行多个目标态的ISPP编程（连续编程，不重置器件）"""
         all_results = []
         self.multi_target_dir = os.path.join(self.single_device_ispp_dir, "multi_target_summary")
@@ -149,7 +153,8 @@ class ISPPMeasurement:
             print(f"编程第{i + 1}/{len(target_vts)}个目标态: {target_vt}V")
             print("=" * 60)
             result = self.ispp_programming_single_target(
-                target_vt=target_vt, start_vg=start_vg, stop_vg=stop_vg, vd=vd, use_dual_sweep=use_dual_sweep
+                target_vt=target_vt, start_vg=start_vg, stop_vg=stop_vg, vd=vd,
+                use_dual_sweep=use_dual_sweep, num_points=num_points,
             )
             if result:
                 all_results.append(result)

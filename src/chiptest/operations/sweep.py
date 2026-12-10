@@ -2,11 +2,14 @@ from __future__ import annotations
 import os
 import numpy as np
 
+from chiptest.parameters.defaults import DUAL_SETTLING_TIME, SINGLE_SETTLING_TIME
+
 
 class SweepOperations:
     """V0.1 compatibility implementation migrated from the original script."""
 
-    def sweep_idvg(self, start_vg=-5, stop_vg=5, num_points=101, vd=1, cycle=0, save_dir=None):
+    def sweep_idvg(self, start_vg=-5, stop_vg=5, num_points=101, vd=1, cycle=0, save_dir=None, *,
+                   settling_time=SINGLE_SETTLING_TIME, filename_suffix=""):
         """单方向扫描IDVG曲线"""
         off_gate_dcp_config1 = self.instrument_config["off_gate_dcpower1"]
         off_gate_dcp_config2 = self.instrument_config["off_gate_dcpower2"]
@@ -43,7 +46,7 @@ class SweepOperations:
             # 扫描栅压并测量
             for vg in vg_values:
                 gate_session.channels[gate_dcp["channel"]].voltage_level = vg
-                self.wait(0.01)
+                self.wait(settling_time)
                 id_meas = drain_session.channels[drain_dcp["channel"]].measure(self.drivers.nidcpower.MeasurementTypes.CURRENT)
                 ig_meas = gate_session.channels[gate_dcp["channel"]].measure(self.drivers.nidcpower.MeasurementTypes.CURRENT)
                 id_values.append(id_meas)
@@ -65,9 +68,10 @@ class SweepOperations:
             }
 
             # 保存数据和图像到指定目录
-            idvg_filename = os.path.join(save_dir, f"idvg_cycle_{cycle}.csv")
+            suffix = f"_{filename_suffix}" if filename_suffix else ""
+            idvg_filename = os.path.join(save_dir, f"idvg_cycle_{cycle}{suffix}.csv")
             self.save_idvg_data(idvg_data, idvg_filename)
-            plot_filename = os.path.join(save_dir, f"idvg_cycle_{cycle}.png")
+            plot_filename = os.path.join(save_dir, f"idvg_cycle_{cycle}{suffix}.png")
             self.plot_idvg_curve(idvg_data, plot_filename)
 
             # 存储到全局数据（编程前的 current_target_vt 可能为空，需加保护）
@@ -80,7 +84,8 @@ class SweepOperations:
             print(f"器件{self.device_id} - IDVG单扫失败: {str(e)}")
             return None
 
-    def dualsweep_idvg(self, start_vg=-2, stop_vg=2, num_points=50, vd=0.1, cycle=0, filename_suffix="", save_dir=None):
+    def dualsweep_idvg(self, start_vg=-2, stop_vg=2, num_points=50, vd=0.1, cycle=0, filename_suffix="", save_dir=None, *,
+                       settling_time=DUAL_SETTLING_TIME):
         """双方向扫描IDVG曲线（正向+反向）"""
         off_gate_dcp_config1 = self.instrument_config["off_gate_dcpower1"]
         off_gate_dcp_config2 = self.instrument_config["off_gate_dcpower2"]
@@ -114,12 +119,12 @@ class SweepOperations:
             off_gate_dcp_session1.channels[off_gate_dcp_config1["channel"]].voltage_level = self.off_gate_voltage
             off_gate_dcp_session2.channels[off_gate_dcp_config2["channel"]].voltage_level = self.off_gate_voltage
             drain_session.channels[drain_dcp["channel"]].voltage_level = vd
-            self.wait(0.1)
+            self.wait(DUAL_SETTLING_TIME)
 
             # 扫描栅压并测量
             for vg in vg_values:
                 gate_session.channels[gate_dcp["channel"]].voltage_level = vg
-                self.wait(0.1)
+                self.wait(settling_time)
                 id_meas = drain_session.channels[drain_dcp["channel"]].measure(self.drivers.nidcpower.MeasurementTypes.CURRENT)
                 ig_meas = gate_session.channels[gate_dcp["channel"]].measure(self.drivers.nidcpower.MeasurementTypes.CURRENT)
                 ig_off1_meas = off_gate_dcp_session1.channels[off_gate_dcp_config1["channel"]].measure(self.drivers.nidcpower.MeasurementTypes.CURRENT)

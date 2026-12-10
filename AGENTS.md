@@ -10,6 +10,10 @@ This repository is a research chip-level characterization platform, currently V0
 - No automatic reroute or reconnection after leakage, shutdown failure, or unknown unsafe state. Do not suppress failed cleanup. Never overwrite input mapping CSVs, prior outputs, raw measurements or confidential data.
 - A mock run is not a real measurement. Never present synthetic data as experimental results; preserve metadata and mode labels. Distinguish offline tests, simulation, and real-hardware validation.
 
+## Parameter configuration
+- Resolve experimental settings in `parameters/` using CLI > TOML recipe > defaults. Reject unknown keys and invalid inputs before loading drivers, and save resolved settings with each run.
+- Keep wiring and hardware limits separate from recipe parameters. Use dry-run and mock simulation for changes to physical settings. The nominal pulse width is a software wait request. Hardware timing and custom physical settings require supervised lab acceptance.
+
 ## Module boundaries
 - chip/: addresses and chip topology; routing/: mapping, route resolution and execution.
 - hardware/: NI adapters/session ownership. Only this layer and migrated transitional controller/operations may use vendor calls; move direct vendor calls behind small interfaces in future reviewed PRs.

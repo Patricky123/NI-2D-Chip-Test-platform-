@@ -4,7 +4,8 @@
 
 ```mermaid
 flowchart TD
-  A[CLI / main.py] --> W[workflow.runner]
+  A[CLI / main.py] --> PConfig[parameters]
+  A --> W[workflow.runner]
   W --> C[chip.model.ArrayTester]
   C --> M[routing.mapping]
   C --> R[routing.resolver]
@@ -39,6 +40,6 @@ The compatibility facade assembles smaller classes via mixins to preserve origin
 V0.2: replace shared mixin state with typed `ChipAddress`, `RoutePlan`, `TestContext`, and `MeasurementResult`; use explicit SMU/Switch/AWG protocols, decouple acquisition from persistence; separate physical route planning, bias policy and hardware execution. Preserve raw outputs with versioned schema. Add recipe runner. Chip/Array/Block/Page semantics depend on actual topology and readout capability; do not invent these.
 
 ## Dependency rule
-Application -> workflow -> test methods -> operations -> hardware/driver. Chip and routing model resolve addresses independently; analysis/visualization/storage must be callable offline in future. Safety and configuration are cross-cutting. A future test should reuse select/bias/read/pulse/verify operations rather than make NI sessions directly.
+Application -> workflow -> test methods -> operations -> hardware/driver. The CLI resolves experimental settings before handing them to the workflow. Chip and routing model resolve addresses independently; analysis/visualization/storage must be callable offline in future. Safety and configuration are cross-cutting. A future test should reuse select/bias/read/pulse/verify operations rather than make NI sessions directly.
 
 See migration_map.csv for the original line ranges. `main()` is replaced by the CLI + runner + screening (legacy lines 1388–1520).

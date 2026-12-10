@@ -14,13 +14,14 @@ from chiptest.visualization.ispp import ISPPPlotting
 from chiptest.storage.csv_writer import CSVStorage
 from chiptest.storage.run_context import RunContext
 from chiptest.report.summary import SummaryReport
+from chiptest.parameters.defaults import IDVG_DEFAULTS, ISPP_DEFAULTS
 from chiptest.safety import SafetyChecks
 
 
 class DeviceTester(SessionManager, RoutingController, SweepOperations, PulseOperations, IDVGMeasurement, ISPPMeasurement, ThresholdAnalysis, IDVGPlotting, ISPPPlotting, CSVStorage, RunContext, SummaryReport, SafetyChecks):
     """V0.1 compatibility implementation migrated from the original script."""
 
-    def __init__(self, array_device_config: Dict, base_data_dir: str = "array_device_data", *, drivers, wait=sleep):
+    def __init__(self, array_device_config: Dict, base_data_dir: str = "array_device_data", *, drivers, wait=sleep, parameters=None):
         """初始化：从ArrayTester传入的配置中提取参数"""
         self.drivers = drivers
         self.wait = wait
@@ -47,14 +48,17 @@ class DeviceTester(SessionManager, RoutingController, SweepOperations, PulseOper
         os.makedirs(self.pre_ispp_test_dir, exist_ok=True)
 
         # ISPP测试参数（可根据需求调整）
-        self.target_current = 1e-7  # 阈值提取的目标电流
+        idvg = parameters.idvg if parameters else IDVG_DEFAULTS
+        ispp = (parameters.ispp if parameters else None) or ISPP_DEFAULTS
+        self.target_current = idvg.target_current  # 阈值提取的目标电流
         self.gate_current_limit = 1e-5  # 栅极电流异常阈值
-        self.base_voltage = 9.0  # 基础编程电压（提高阈值用）
-        self.fixed_reduction_voltage = 6.0  # 固定降低阈值电压
-        self.vt_shift_compliance = 0.05  # 阈值达标容差（V）
-        self.program_pulse_width = 2e-7  # 脉冲宽度（秒）
+        self.base_voltage = ispp.base_voltage
+        self.voltage_step = ispp.voltage_step  # 基础编程电压（提高阈值用）
+        self.fixed_reduction_voltage = ispp.reduction_voltage  # 固定降低阈值电压
+        self.vt_shift_compliance = ispp.vt_tolerance  # 阈值达标容差（V）
+        self.program_pulse_width = ispp.pulse_width  # 脉冲宽度（秒）
         self.program_duty_cycle = 0.5  # 占空比
-        self.max_program_cycles = 1  # 最大编程周期
+        self.max_program_cycles = ispp.max_cycles  # 最大编程周期
         self.NUMBER_OF_SAMPLES = 128000  # 波形采样数
         self.POSITIVE_WAVE = [1 if x < (self.NUMBER_OF_SAMPLES / 1000) else 0 for x in range(self.NUMBER_OF_SAMPLES)]
         self.NEGATIVE_WAVE = [-1 if x < (self.NUMBER_OF_SAMPLES / 1000) else 0 for x in range(self.NUMBER_OF_SAMPLES)]

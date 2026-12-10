@@ -35,6 +35,17 @@ python -m chiptest --config-dir configs/example --simulate --programming --devic
 
 `configs/example/` 是人为构造的两单元模拟配置，不是真实接线或真实测量数据。模拟驱动仅用于验证软件调用流程，不模拟物理器件行为、波形时序或硬件安全。每次运行写入 `metadata.json`（含 simulated 标识）、`config_snapshot/`、`run_summary.csv` 以及兼容旧格式的器件目录。不要将模拟数据用于论文实验结论。
 
+## 可配置实验参数
+
+用 `--recipe` 加载 TOML 配方，显式 CLI 参数覆盖配方值，缺省参数沿用原有默认值。`--dry-run` 显示解析后的实验参数及离线路由。
+
+```sh
+python -m chiptest --config-dir configs/example --recipe configs/recipes/ispp.toml --verify-points 85 --dry-run
+python -m chiptest --config-dir configs/example --recipe configs/recipes/idvg.toml --points 21 --simulate --output outputs/idvg_recipe_001
+```
+
+执行时会打印最终参数，并写入输出目录的 `resolved_parameters.toml` 和 `metadata.json`。完整参数、单位、优先级和使用限制见 [实验参数手册](docs/parameter_reference.md)。自定义物理条件用于离线预检和模拟，实机使用需完成实验室验收。脉冲宽度参数只传递软件等待请求。
+
 ## 接入器件和NI系统测试的执行方法
 
 先阅读 [实机核对清单](docs/hardware_wiring.md) 和 [已知问题](docs/known_issues.md)。将原有三份 CSV 放到 `configs/hardware/`（Git 忽略），核实接线和电压限值，先执行离线预检。CLI 默认只验证路径；真实执行需要 `--execute-hardware`、`--confirm-reviewed-wiring` 和显式 `--device`；ISPP 另外要求 `--programming`。

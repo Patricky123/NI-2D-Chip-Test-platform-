@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added configurable IDVG and ISPP settings with TOML recipes and explicit CLI overrides.
+- Added offline parameter and route preview, terminal parameter reporting, and TOML and JSON run records.
+- Kept the existing batch defaults and hardware limits. Pulse width configures the software wait request.
+
 ## 0.1.0 — Initial structural migration (hardware acceptance pending)
 - Migrated all ArrayTester and DeviceTester methods by responsibility, with a compatibility facade.
 - Preserved original script and legacy result CSV/plot filenames; reworked session cleanup and main entrypoint.

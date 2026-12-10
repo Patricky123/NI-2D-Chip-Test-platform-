@@ -1,0 +1,21 @@
+[idvg]
+vg_start = -4.0
+vg_stop = 4.0
+vd = 0.5
+points = 51
+sweep_mode = "dual"
+settling_time = 0.1
+target_current = 1e-7
+screening_current = 1e-7
+
+[ispp]
+target = [1.0]
+base_voltage = 9.0
+reduction_voltage = 6.0
+voltage_step = 0.2
+vt_tolerance = 0.05
+pulse_width = 2e-7
+max_cycles = 1
+verify_vg_start = -2.0
+verify_vg_stop = 2.0
+verify_points = 101

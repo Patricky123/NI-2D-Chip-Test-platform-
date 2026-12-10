@@ -1,0 +1,9 @@
+[idvg]
+vg_start = -4.0
+vg_stop = 4.0
+vd = 0.5
+points = 51
+sweep_mode = "dual"
+settling_time = 0.1
+target_current = 1e-7
+screening_current = 1e-7
