@@ -26,6 +26,7 @@ class ISPPParameters:
     verify_vg_start: float
     verify_vg_stop: float
     verify_points: int
+    number_of_samples: int = 128000
 
 
 @dataclass(frozen=True)

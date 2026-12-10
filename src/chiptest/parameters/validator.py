@@ -24,7 +24,7 @@ def validate_settings(values, defaults, section):
             if value not in ("single", "dual"):
                 raise ValueError(f"{label} must be single or dual")
         elif type(defaults[name]) is int:
-            minimum = 1 if name == "max_cycles" else 2
+            minimum = 1 if name in {"max_cycles", "number_of_samples"} else 2
             if type(value) is not int or value < minimum:
                 raise ValueError(f"{label} must be an integer >= {minimum}")
         elif not is_number(value):

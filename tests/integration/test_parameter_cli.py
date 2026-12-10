@@ -67,7 +67,10 @@ def test_cli_changes_programming_and_verify(example_dir, tmp_path, monkeypatch):
 
     def record_waits(*args, **kwargs):
         kwargs["wait"] = waits.append
-        return original_tester(*args, **kwargs)
+        tester = original_tester(*args, **kwargs)
+        assert tester.POSITIVE_WAVE == [1] * 64 + [0] * 63936
+        assert tester.NEGATIVE_WAVE == [-1] * 64 + [0] * 63936
+        return tester
 
     monkeypatch.setattr(device, "DeviceTester", record_waits)
     recipe = tmp_path / "recipe.toml"
@@ -76,7 +79,7 @@ def test_cli_changes_programming_and_verify(example_dir, tmp_path, monkeypatch):
     assert main([
         "--config-dir", str(example_dir), "--simulate", "--device", "0",
         "--output", str(output), "--recipe", str(recipe), "--target", "1.5", "--settling-time", "0.012",
-        "--base-voltage", "8", "--voltage-step", "0.3", "--reduction-voltage", "5",
+        "--number-of-samples", "64000", "--base-voltage", "8", "--voltage-step", "0.3", "--reduction-voltage", "5",
         "--vt-tolerance", "0.1", "--pulse-width", "0.000001",
         "--verify-vg-start", "-2.1", "--verify-vg-stop", "2.1", "--verify-points", "85",
     ]) == 0
@@ -94,7 +97,7 @@ def test_cli_changes_programming_and_verify(example_dir, tmp_path, monkeypatch):
     assert record == json.loads((output / "metadata.json").read_text())["resolved_parameters"]
     assert record["ispp"] == dict(
         target=[1.5], base_voltage=8, reduction_voltage=5, voltage_step=0.3, vt_tolerance=0.1,
-        pulse_width=1e-6, max_cycles=2, verify_vg_start=-2.1, verify_vg_stop=2.1, verify_points=85,
+        pulse_width=1e-6, max_cycles=2, verify_vg_start=-2.1, verify_vg_stop=2.1, verify_points=85, number_of_samples=64000,
         verify_vd=0.5, verify_sweep_mode="single", verify_settling_time=0.01,
     )
 

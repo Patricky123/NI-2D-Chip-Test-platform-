@@ -59,7 +59,7 @@ class DeviceTester(SessionManager, RoutingController, SweepOperations, PulseOper
         self.program_pulse_width = ispp.pulse_width  # 脉冲宽度（秒）
         self.program_duty_cycle = 0.5  # 占空比
         self.max_program_cycles = ispp.max_cycles  # 最大编程周期
-        self.NUMBER_OF_SAMPLES = 128000  # 波形采样数
+        self.NUMBER_OF_SAMPLES = ispp.number_of_samples  # 波形采样数
         self.POSITIVE_WAVE = [1 if x < (self.NUMBER_OF_SAMPLES / 1000) else 0 for x in range(self.NUMBER_OF_SAMPLES)]
         self.NEGATIVE_WAVE = [-1 if x < (self.NUMBER_OF_SAMPLES / 1000) else 0 for x in range(self.NUMBER_OF_SAMPLES)]
 
