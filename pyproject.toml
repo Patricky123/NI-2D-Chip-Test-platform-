@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Modular chip-level electrical characterization and memory test platform"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.24", "matplotlib>=3.7", "tomli>=2; python_version < '3.11'"]
+dependencies = ["numpy>=1.24", "matplotlib>=3.7", "Pillow>=9.1", "tomli>=2; python_version < '3.11'"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
@@ -17,6 +17,7 @@ ni = ["nidcpower", "niswitch", "nifgen==1.4.8"]
 
 [project.scripts]
 chiptest = "chiptest.app.cli:main"
+chiptest-image-storage = "chiptest.app.image_storage_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

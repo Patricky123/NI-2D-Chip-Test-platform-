@@ -1,0 +1,14 @@
+[image_storage]
+# Set image here (relative to this file) or supply --image.
+threshold = 128
+invert = false
+program_voltage = 9.0
+polarity = "positive"
+pulse_width = 2e-7
+pulse_count = 1
+number_of_samples = 128000
+read_vg = 0.0
+read_vd = 0.5
+read_wait = 0.1
+current_threshold = 8.5e-8
+decision = "below"
