@@ -94,6 +94,7 @@ def run(params, image, config, output, mode, logarithmic=False, *, reviewed_wiri
     original, bits, mapping, mapped, dc, pulse = prepare(params, image, snapshot)
     original.save(raw / "original_image.png")
     write_matrix(raw / "target_bits.csv", bits)
+    write_matrix(processed / "target_image.csv", bits)
     write_csv(raw / "pixel_device_mapping.csv", list(mapping[0]), mapping)
     binary_map(figures / "target_image.png", bits)
     record = {"image_storage": asdict(params)}

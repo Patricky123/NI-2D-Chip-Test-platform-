@@ -51,6 +51,11 @@ def test_image_workflow(tmp_path, example_dir, monkeypatch, failure):
     assert summary["programming_failed"] == int(failure == "program")
     assert summary["rber"] == (0.5 if failure == "program" else 0)
     assert summary["read_coverage"] == (0.5 if failure == "read" else 1)
+    target = output / "processed/target_image.csv"
+    assert target.read_bytes() == (output / "raw/target_bits.csv").read_bytes()
+    target_bits = np.loadtxt(target, delimiter=",")
+    assert target_bits.shape == (32, 32)
+    assert target_bits[0, 0] == target_bits.sum() == 1
     matrix = np.loadtxt(output / "processed/current_matrix.csv", delimiter=",")
     assert np.isfinite(matrix[0, 0])
     assert np.isnan(matrix[0, 1]) == (failure == "read")
