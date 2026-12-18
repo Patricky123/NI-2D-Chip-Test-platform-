@@ -1,0 +1,12 @@
+[tiny_cnn]
+read_vg = 0.0
+read_vd = 0.5
+settling_time = 0.1
+read_repeats = 1
+# Program requires explicit initial_state, state_threshold, high_polarity and low_polarity.
+# high_polarity and low_polarity describe the independently reviewed H/L operations.
+high_voltage = 9.0
+low_voltage = 6.0
+pulse_width = 2e-7
+pulse_count = 1
+number_of_samples = 128000

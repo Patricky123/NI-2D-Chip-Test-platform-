@@ -17,6 +17,7 @@ ni = ["nidcpower", "niswitch", "nifgen==1.4.8"]
 
 [project.scripts]
 chiptest = "chiptest.app.cli:main"
+chiptest-tiny-cnn = "chiptest.app.tiny_cnn_cli:main"
 chiptest-image-storage = "chiptest.app.image_storage_cli:main"
 
 [tool.setuptools.packages.find]

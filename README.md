@@ -71,3 +71,7 @@ git push -u origin main
 ## Codex编程要求
 在 Codex 连接该仓库（仅授权此仓库），要求先读 `AGENTS.md`、`docs/architecture.md`、`docs/known_issues.md`、`docs/roadmap.md`，再运行离线测试。在独立 feature 分支工作，不合并到main中，保留原有版本。不授权 Codex 实机操作。
 
+
+## Tiny Binary CNN
+
+独立 CLI 支持差分权重映射、固定脉冲编程、固定偏置读取和 NumPy 识别。参见 [CNN 使用文档](docs/tiny_cnn.md)。

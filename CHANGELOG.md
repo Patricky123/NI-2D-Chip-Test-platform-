@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the standalone 1-Kbit Tiny Binary CNN app for differential weight storage, fixed-bias current reads and NumPy inference.
+
 - Added configurable IDVG and ISPP settings with TOML recipes and explicit CLI overrides.
 - Added offline parameter and route preview, terminal parameter reporting, and TOML and JSON run records.
 - Kept the existing batch defaults and hardware limits. Pulse width configures the software wait request.
